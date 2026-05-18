@@ -1,0 +1,141 @@
+.mindmap-container {
+  width: 100%;
+  height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mindmap-header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 32px;
+  width: max-content;
+  max-width: 90%;
+}
+
+.back-btn-mm {
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.back-btn-mm:hover {
+  color: var(--text-primary);
+}
+
+.mm-title {
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+}
+
+.mm-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.mm-legend {
+  display: flex;
+  gap: 16px;
+  margin-left: 16px;
+  padding-left: 24px;
+  border-left: 1px solid var(--surface-border);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.course { background: var(--accent-primary); }
+.dot.career { background: #10b981; }
+.dot.scholarship { background: #fbbf24; }
+
+.react-flow-wrapper {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom Node Styles */
+.custom-node {
+  background: var(--surface-color);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  min-width: 200px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.custom-node:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.node-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.custom-node.root .node-icon { background: var(--text-secondary); }
+.custom-node.course .node-icon { background: var(--accent-primary); }
+.custom-node.career .node-icon { background: #10b981; }
+.custom-node.scholarship .node-icon { background: #fbbf24; color: #78350f; }
+
+.custom-node.root { border-top: 3px solid var(--text-secondary); }
+.custom-node.course { border-top: 3px solid var(--accent-primary); }
+.custom-node.career { border-top: 3px solid #10b981; }
+.custom-node.scholarship { border-top: 3px solid #fbbf24; }
+
+.node-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.node-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.node-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* React flow overrides */
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background: var(--text-secondary);
+  border: 2px solid var(--bg-color);
+}
